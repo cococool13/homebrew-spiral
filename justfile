@@ -1,10 +1,9 @@
 # CI contract. Agents, the pre-push hook and `ship` all run `just check`.
-# Kit: .ci/ (vendored with ci-sync; `just ci-drift` shows drift).
 # This repo had no workflow or hook checks; casks are checked for Ruby syntax.
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-check:
-    .ci/bin/ci-par syntax gitleaks
+[parallel]
+check: syntax gitleaks
 
 # Changed casks since origin/main plus uncommitted work.
 check-fast:
@@ -27,11 +26,8 @@ syntax:
 
 # Full history, with the repo's .gitleaks.toml when there is one.
 gitleaks:
-    .ci/bin/ci-gitleaks
-
-ci-drift:
-    .ci/bin/ci-sync --check .
+    ci gitleaks
 
 # Whole history (nightly).
 gitleaks-full:
-    .ci/bin/ci-gitleaks --full
+    ci gitleaks --full
